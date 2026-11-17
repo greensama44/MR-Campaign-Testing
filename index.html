@@ -1048,8 +1048,8 @@ function buildGarland(){
     const ts=Math.min(1,Math.max(.6,TW/1100)),VW=Math.round(TW/ts),bot=t.classList.contains('botgar');
     t.setAttribute('viewBox',`0 0 ${VW} 170`);t.setAttribute('preserveAspectRatio','xMidYMin meet');
     t.style.setProperty('height',Math.round(170*ts)+'px','important');
-    t.style.setProperty(bot?'bottom':'top',(bot?-Math.round(34*ts):-Math.round(30*ts))+'px','important');
-    t.innerHTML=garlandSVG(VW,170,{seed:11+k*6,swags:Math.max(3,Math.round(TW/420)),y0:46,amp:22,bows:k===0,drop:4,br:14,baubleGap:.2,hollyGap:.2,lightGap:34,coneGap:.4,dens:6,thick:22,len:14,hs:1.6});});
+    t.style.setProperty(bot?'bottom':'top',(bot?-Math.round(40*ts):-Math.round(30*ts))+'px','important');
+    t.innerHTML=garlandSVG(VW,170,{seed:11+k*6,swags:Math.max(3,Math.round(VW/420)),y0:46,amp:bot?5:22,bows:k===0,drop:4,br:14,baubleGap:.2,hollyGap:.2,lightGap:34,coneGap:.4,dens:6,thick:22,len:14,hs:1.6});});
 }
 buildGarland();addEventListener('resize',buildGarland);
 
