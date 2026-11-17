@@ -612,6 +612,11 @@ h1.classic{font-size:clamp(40px,5vw,84px);margin:12px 0 14px}
   .pnav .logo.brand small{display:none}
   nav:not(.pnav){padding-top:70px!important}
 }
+
+/* ===== v18: don't clip descenders on gradient text ===== */
+h1.classic em,h1 em{display:inline-block;padding:0 .1em .18em .04em;margin:0 -.06em -.18em -.04em}
+.rv-title{padding:0 .08em .18em;margin-bottom:-.18em}
+@media (max-width:760px){h1.classic em{display:block;margin:0 auto -.18em;width:fit-content}}
 </style>
 </head>
 <body>
