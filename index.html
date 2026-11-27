@@ -628,6 +628,25 @@ h1.classic em,h1 em{display:inline-block;padding:0 .1em .18em .04em;margin:0 -.0
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .card a.btn{width:100%}
 footer a,.calfoot a{color:inherit;text-decoration:underline}
+
+/* ===== v20: no gift piles + music toggle ===== */
+.giftpile{display:none!important}
+.musicbtn{position:fixed;left:20px;bottom:20px;z-index:41;width:52px;height:52px;border-radius:50%;border:1px solid rgba(245,215,142,.45);background:rgba(20,8,6,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5d78e;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,background .2s}
+.musicbtn:hover{transform:scale(1.06);background:rgba(40,12,8,.9)}
+.musicbtn:focus-visible{outline:3px solid #f5d78e;outline-offset:3px}
+.musicbtn svg{width:22px;height:22px;grid-area:1/1}
+.musicbtn .ic-on,.musicbtn.on .ic-off{display:none}.musicbtn.on .ic-on{display:block}
+.musicbtn .eq{position:absolute;right:9px;bottom:10px;display:none;gap:2px;align-items:flex-end;height:9px}
+.musicbtn.on .eq{display:flex}
+.musicbtn .eq i{width:2px;background:#f5d78e;border-radius:1px;animation:eq .9s ease-in-out infinite}
+.musicbtn .eq i:nth-child(2){animation-delay:.2s}.musicbtn .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:3px}50%{height:9px}}
+.musicbtn.on::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(245,215,142,.6);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.45);opacity:0}}
+@media (max-width:760px){.musicbtn{left:14px;bottom:14px;width:46px;height:46px}body.haspv .musicbtn{bottom:84px}}
+footer,.calfoot{padding-bottom:88px!important}
+@media (max-width:760px){body.haspv footer,body.haspv .calfoot{padding-bottom:150px!important}}
+@media (prefers-reduced-motion:reduce){.musicbtn.on::after,.musicbtn .eq i{animation:none}}
 </style>
 </head>
 <body>
@@ -656,9 +675,9 @@ footer a,.calfoot a{color:inherit;text-decoration:underline}
       <span><i style="background:#13573f"></i>Closed – drawn 21 Dec</span>
       <span><i style="background:#e2b45a"></i>Grand prize · Dec 15</span>
     </div>
-    <div class="merry" style="padding:30px 0 250px">Merry Christmas from all of us at Mega</div>
+    <div class="merry" style="padding:30px 0 150px">Merry Christmas from all of us at Mega</div>
   </div>
-  <img class="giftpile left" src="assets/gifts-left.svg" alt=""><img class="giftpile right" src="assets/gifts-right.svg" alt=""><svg class="botgar" id="botgar"></svg>
+  <svg class="botgar" id="botgar"></svg>
 </div>
 
 
@@ -716,6 +735,12 @@ footer a,.calfoot a{color:inherit;text-decoration:underline}
 </div>
 
 <div class="toast" id="toast"></div>
+<audio id="bgm" src="assets/music.mp3" loop preload="none"></audio>
+<button class="musicbtn" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">
+  <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
+  <span class="eq"><i></i><i></i><i></i></span>
+</button>
 <div class="preview" title="Design preview: simulate which day it is">
   <span class="lab">PREVIEW</span>
   <button id="pv-prev" aria-label="Previous day">‹</button>
@@ -1142,7 +1167,18 @@ function giftBox(x,y,w,h,c,rib,pat,bow=true,seed=1){
   bg.innerHTML=h;st.insertBefore(bg,st.firstChild.nextSibling);
 })();
 
-if(inCampaign)document.querySelector(".preview").style.display="none";
+if(inCampaign)document.querySelector(".preview").style.display="none";else document.body.classList.add("haspv");
+/* ---------- background music (starts on first tap; browsers block autoplay with sound) ---------- */
+(()=>{const a=document.getElementById("bgm"),b=document.getElementById("musicBtn");a.volume=.35;
+  let want=store.get("music")!==false,resume=false;
+  const ui=()=>{const on=!a.paused;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Mute music":"Play music");b.title=on?"Mute music":"Play music";};
+  const play=()=>a.play().then(ui,ui);
+  b.addEventListener("click",e=>{e.stopPropagation();if(a.paused){want=true;store.set("music",true);play();}else{want=false;store.set("music",false);a.pause();}});
+  const first=e=>{if(e.target.closest&&e.target.closest("#musicBtn"))return;removeEventListener("pointerdown",first,true);removeEventListener("keydown",first,true);if(want&&a.paused)play();};
+  addEventListener("pointerdown",first,true);addEventListener("keydown",first,true);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){resume=!a.paused;a.pause();}else if(resume)play();});
+  a.addEventListener("play",ui);a.addEventListener("pause",ui);ui();
+})();
 selected=Math.min(today,12)-1;route();tick();
 </script>
 </body>
