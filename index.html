@@ -617,6 +617,17 @@ h1.classic{font-size:clamp(40px,5vw,84px);margin:12px 0 14px}
 h1.classic em,h1 em{display:inline-block;padding:0 .1em .18em .04em;margin:0 -.06em -.18em -.04em}
 .rv-title{padding:0 .08em .18em;margin-bottom:-.18em}
 @media (max-width:760px){h1.classic em{display:block;margin:0 auto -.18em;width:fit-content}}
+
+/* ===== v19: T&C copy blocks ===== */
+.pnote{display:block;margin-top:10px;font-size:13px;opacity:.6;line-height:1.5}
+.infobox{background:rgba(19,87,63,.08);border:1px solid rgba(19,87,63,.2);border-radius:16px;padding:16px 18px;margin:18px 0 22px;display:grid;gap:4px;font-size:14.5px;line-height:1.5}
+.infobox b{font-size:15.5px}
+.boost{background:#fbf3e4;border:1px solid rgba(200,146,47,.35);border-radius:16px;padding:16px 18px;margin:18px 0 20px;text-align:left;font-size:14.5px;line-height:1.5}
+.boost>b{display:block;font-family:'Times New Roman',Times,'Liberation Serif',Tinos,serif;font-size:19px;margin-bottom:6px}
+.boost ol{margin:0;padding-left:20px;display:grid;gap:4px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.card a.btn{width:100%}
+footer a,.calfoot a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -634,16 +645,16 @@ h1.classic em,h1 em{display:inline-block;padding:0 .1em .18em .04em;margin:0 -.0
     <header class="hero">
       <div class="eyebrow"><svg class="holly" viewBox="0 0 48 32"><path d="M24 18C18 6 6 4 2 10c4 0 5 3 3 5 3 0 4 3 2 5 6 2 13 0 17-2z" fill="#1d6a44"/><path d="M24 18c6-12 18-14 22-8-4 0-5 3-3 5-3 0-4 3-2 5-6 2-13 0-17-2z" fill="#14573a"/><circle cx="20" cy="20" r="4" fill="#d7263d"/><circle cx="28" cy="20" r="4" fill="#d7263d"/><circle cx="24" cy="25" r="4" fill="#b3121f"/><circle cx="19" cy="19" r="1.2" fill="#fff" opacity=".7"/><circle cx="27" cy="19" r="1.2" fill="#fff" opacity=".7"/></svg>A NEW GIVEAWAY BEHIND EVERY DOOR<svg class="holly" viewBox="0 0 48 32"><path d="M24 18C18 6 6 4 2 10c4 0 5 3 3 5 3 0 4 3 2 5 6 2 13 0 17-2z" fill="#1d6a44"/><path d="M24 18c6-12 18-14 22-8-4 0-5 3-3 5-3 0-4 3-2 5-6 2-13 0-17-2z" fill="#14573a"/><circle cx="20" cy="20" r="4" fill="#d7263d"/><circle cx="28" cy="20" r="4" fill="#d7263d"/><circle cx="24" cy="25" r="4" fill="#b3121f"/><circle cx="19" cy="19" r="1.2" fill="#fff" opacity=".7"/><circle cx="27" cy="19" r="1.2" fill="#fff" opacity=".7"/></svg></div>
       <h1 class="classic">12 Days of <em>Mega Christmas</em></h1>
-      <p class="sub">One door unlocks every day from Dec 13 to Dec 24. Open today’s door to reveal the prize, enter for free, and come back tomorrow for the next one.</p>
+      <p class="sub">A new giveaway unlocks every day from 4 to 15 December, and each one stays open for 72 hours. Open a door to reveal the prize, enter for free and earn up to 4 entries.</p>
       <div class="next"><span id="nextLabel">NEXT DOOR OPENS IN</span><div class="timer"><i id="th">00</i><i id="tm">00</i><i id="ts">00</i></div></div>
     </header>
 
     <div class="wallwrap"><svg class="snowcap" id="snowcap" viewBox="0 0 1600 30" preserveAspectRatio="none"></svg><svg class="garland" id="garland"></svg><section class="wall" id="wall" aria-label="Advent calendar"></section></div>
     <div class="foot-note">
-      <span><i style="background:#c41d2b;box-shadow:0 0 8px #f5d78e"></i>Today – tap to open</span>
+      <span><i style="background:#c41d2b;box-shadow:0 0 8px #f5d78e"></i>Open – tap to enter</span>
       <span><i style="background:#6a0f14;border:1px solid rgba(255,214,150,.4)"></i>Locked</span>
-      <span><i style="background:#13573f"></i>Ended – winner drawn</span>
-      <span><i style="background:#e2b45a"></i>Grand prize · Dec 24</span>
+      <span><i style="background:#13573f"></i>Closed – drawn 21 Dec</span>
+      <span><i style="background:#e2b45a"></i>Grand prize · Dec 15</span>
     </div>
     <div class="merry" style="padding:30px 0 250px">Merry Christmas from all of us at Mega</div>
   </div>
@@ -651,7 +662,7 @@ h1.classic em,h1 em{display:inline-block;padding:0 .1em .18em .04em;margin:0 -.0
 </div>
 
 
-<footer class="calfoot"><div class="wrap"><span>© 2026 Mega Rewards · 12 Days of Mega Christmas</span><span>No purchase necessary. One entry per player per day. See full giveaway rules.</span></div></footer>
+<footer class="calfoot"><div class="wrap"><span>© 2026 Mega Rewards Pty Ltd · 12 Days of Mega Christmas</span><span>Free to enter. Australian residents 18+, excluding the ACT. <a href="terms.html" target="_blank">Terms &amp; Conditions</a></span></div></footer>
 </div><!-- /view-cal -->
 
 <!-- ============ REVEAL OVERLAY ============ -->
@@ -693,15 +704,15 @@ h1.classic em,h1 em{display:inline-block;padding:0 .1em .18em .04em;margin:0 -.0
     <div class="wrap">
       <div class="sec-h"><div class="chip">HOW TO WIN</div><h2>Three steps to unwrap a win</h2></div>
       <div class="how">
-        <div><i>01</i><h3>Register for free</h3><p>Create your Mega account in seconds. No purchase, no catch.</p></div>
-        <div><i>02</i><h3>Enter today’s draw</h3><p>One entry per day. Share with a friend to earn a bonus entry.</p></div>
-        <div><i>03</i><h3>Win & celebrate</h3><p>Winners are drawn every morning and notified by email and SMS.</p></div>
+        <div><i>01</i><h3>Enter for free</h3><p>New to Mega Rewards? Register and verify your email. Already a member? Log in and enter each giveaway you want to win.</p></div>
+        <div><i>02</i><h3>Boost to 4 entries</h3><p>Follow Mega Rewards on Facebook, Instagram and TikTok, find the hidden code in each bio and enter it in your dashboard.</p></div>
+        <div><i>03</i><h3>Winners drawn 21 Dec</h3><p>All 12 draws happen Mon 21 Dec at 10am ACDT. Winners are contacted by phone or email and published on 22 Dec.</p></div>
       </div>
       <div class="sec-h" style="margin-top:110px"><div class="chip">COMING UP NEXT</div><h2>Tomorrow’s doors</h2></div>
       <div class="upnext" id="upNext"></div>
     </div>
   </section>
-  <footer><div class="wrap"><span>© 2026 Mega Rewards · 12 Days of Mega Christmas</span><span>No purchase necessary. One entry per player per day. See full giveaway rules.</span></div></footer>
+  <footer><div class="wrap"><span>© 2026 Mega Rewards Pty Ltd · 12 Days of Mega Christmas</span><span>Free to enter. Australian residents 18+, excluding the ACT. <a href="terms.html" target="_blank">Terms &amp; Conditions</a></span></div></footer>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -715,20 +726,25 @@ h1.classic em,h1 em{display:inline-block;padding:0 .1em .18em .04em;margin:0 -.0
 
 <script>
 /* ============ EDIT YOUR GIVEAWAYS HERE ============ */
-const CAMPAIGN_START = new Date(2026, 11, 13); // Dec 13, 2026 = Day 1
+const CAMPAIGN_START = new Date(2026, 11, 4); // Fri 4 Dec 2026 = Day 1 (all times ACDT)
+const START_UTC = Date.UTC(2026, 11, 4);       // same date, used for ACDT day maths
+const ACDT_MIN = 630;                          // ACDT = UTC+10:30
+const LAST_DAY = 16;                           // Sat 19 Dec: promotion closes 11:59pm ACDT
+const DRAW_DAY = 18;                           // Mon 21 Dec: all 12 draws at 10am ACDT
+const LINKS = {login:"https://megarewards.au/login", dashboard:"https://megarewards.au/mydashboard/#giveaways", privacy:"https://megarewards.au/", winners:"https://megarewards.au/mega-loyalty-club/", terms:"terms.html"};
 const PRIZES = [
-  {name:"Gaming Gift Card Bundle", value:"$250",   img:"prizes/day01.webp", hint:"Level up your library",   desc:"PlayStation Store, Xbox, Nintendo eShop, Roblox and Apple gift cards — spend them on any game you like.", winner:"Sarah M."},
-  {name:"PlayStation 5",           value:"$799",   img:"prizes/day02.webp", hint:"Game night, upgraded",    desc:"The next-gen console with a DualSense wireless controller. Plug in and play over the holidays.", winner:"James K."},
-  {name:"AirPods",                 value:"$279",   img:"prizes/day03.webp", hint:"For your ears only",      desc:"Wireless AirPods with spatial audio and a charging case that fits in any stocking.", winner:"Aisha L."},
-  {name:"$1,000 Cash",             value:"$1,000", img:"prizes/day04.webp", hint:"Cold, hard Christmas cheer", desc:"One thousand dollars straight into your account. Spend it, save it, splash it — it’s yours.", winner:"Ryan T."},
-  {name:"$500 JB Hi-Fi Gift Card", value:"$500",   img:"prizes/day05.webp", hint:"Shop the whole store",    desc:"Tech, music, movies and games — five hundred dollars to spend at JB Hi-Fi.", winner:"Mei C."},
-  {name:"JBL Go Speaker",          value:"$69",    img:"prizes/day06.webp", hint:"Small but mighty",        desc:"Pocket-sized, waterproof Bluetooth speaker with big JBL sound for summer parties.", winner:"Daniel O."},
-  {name:"Apple Watch",             value:"$699",   img:"prizes/day07.webp", hint:"Smart on your wrist",     desc:"Track workouts, sleep and heart health — and never miss a message.", winner:"Priya N."},
-  {name:"Air Fryer",               value:"$149",   img:"prizes/day08.webp", hint:"Christmas leftovers, sorted", desc:"A stainless-steel air fryer for crispy everything with a fraction of the oil.", winner:"Tom W."},
-  {name:"Nike Basketball Shoes",   value:"$250",   img:"prizes/day09.webp", hint:"Fresh kicks for the new year", desc:"Head-turning Nike hoops shoes in a bold pink colourway. Your size, on us.", winner:"Grace H."},
-  {name:"Travel Suitcase",         value:"$299",   img:"prizes/day10.webp", hint:"Pack for an adventure",   desc:"A sleek hard-shell carry-on with spinner wheels, ready for your next holiday.", winner:"Leo F."},
-  {name:"GoPro HERO13 Black",      value:"$699",   img:"prizes/day11.webp", hint:"Capture every moment",    desc:"Shoot stunning 5.3K video of every summer adventure, waterproof out of the box.", winner:"Nora B."},
-  {name:"Nintendo Switch 2",       value:"$699",   img:"prizes/day12.webp", hint:"Revealed on Christmas Eve", desc:"Our grand prize: the brand-new Nintendo Switch 2, ready for Christmas Day.", winner:"—", grand:true},
+  {name:"Lululemon Gift Card",          value:"$100",    img:"prizes/day01.webp", card:true, hint:"Ready, set, sweat",         desc:"A $100 Lululemon gift card for new activewear, bags or accessories. Gear up for summer your way."},
+  {name:"Dan Murphy’s Gift Card",       value:"$150",    img:"prizes/day02.webp", card:true, hint:"Cheers to the season",      desc:"A $150 Dan Murphy’s gift card to stock up for Christmas drinks, BBQs and New Year’s Eve. Please enjoy responsibly."},
+  {name:"IKEA Gift Card",               value:"$200",    img:"prizes/day03.webp", card:true, hint:"Home, sweet home",          desc:"A $200 IKEA gift card for furniture, kitchenware or the appliance upgrade you’ve been eyeing."},
+  {name:"Uniqlo Gift Card",             value:"$250",    img:"prizes/day04.webp", card:true, hint:"Layer up in style",         desc:"A $250 Uniqlo gift card for everyday essentials, fleece and summer basics."},
+  {name:"Sephora Gift Card",            value:"$300",    img:"prizes/day05.webp", card:true, hint:"Glow-up season",            desc:"A $300 Sephora gift card for skincare, makeup and fragrance. Treat yourself or tick off your Christmas list."},
+  {name:"Myer Gift Card",               value:"$350",    img:"prizes/day06.webp", card:true, hint:"Shop the whole store",      desc:"A $350 Myer gift card to spend across fashion, footwear, watches, beauty and homewares."},
+  {name:"Grocery Gift Card",            value:"$400",    img:"prizes/day07.webp", card:true, hint:"Fill the fridge",           desc:"A $400 grocery gift card to cover the Christmas feast, the leftovers and the weekly shop."},
+  {name:"Bose QuietComfort Headphones", value:"$450",    img:"prizes/day08.webp", hint:"Silence the noise",                    desc:"Bose QuietComfort wireless headphones with noise cancelling and all-day comfort."},
+  {name:"De’Longhi La Specialista Arte",value:"$500",    img:"prizes/day09.webp", hint:"Barista at home",                      desc:"The De’Longhi La Specialista Arte manual pump coffee machine, with a built-in grinder for café-style coffee at home."},
+  {name:"Nintendo Switch OLED",         value:"$539.95", img:"prizes/day10.webp", hint:"Play anywhere",                        desc:"The Nintendo Switch OLED console with a vibrant 7-inch OLED screen. Play on the TV or on the go."},
+  {name:"Meta Quest 3S VR Headset",     value:"$569",    img:"prizes/day11.webp", hint:"Step into new worlds",                 desc:"The Meta Quest 3S VR headset with Touch Plus controllers for games, fitness and mixed reality."},
+  {name:"bp Fuel Gift Card",            value:"$650",    img:"prizes/day12.webp", card:true, hint:"Revealed on Dec 15", grand:true, desc:"Our biggest prize: a $650 bp fuel gift card to keep you moving through summer road trips."},
 ];
 /* ================================================== */
 
@@ -773,12 +789,19 @@ const WREATH_INNER=(()=>{let s='',r=()=>Math.random();const greens=['#145a38','#
   s+=`<path d="M60 96c-10-12-28-10-26-2 2 6 18 4 26 2zm0 0c10-12 28-10 26-2-2 6-18 4-26 2z" fill="#b3121f"/><path d="M57 98l-8 18 6-2 3 4 2-20zm6 0 8 18-6-2-3 4-2-20z" fill="#b3121f"/><circle cx="60" cy="97" r="5" fill="#8a0f18"/>`;
   return s;})();
 /* ---------- day logic ---------- */
-function realDay(){const n=new Date();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((t-CAMPAIGN_START)/864e5)+1;}
+const acdt=()=>new Date(Date.now()+ACDT_MIN*6e4);
+function realDay(){const a=acdt();return Math.round((Date.UTC(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate())-START_UTC)/864e5)+1;}
+const closeDay=i=>i<11?i+3:LAST_DAY;                 // each giveaway open ~72h; Day 12 open until 19 Dec
+const msToMidnight=()=>{const a=acdt();return 864e5-((a.getUTCHours()*60+a.getUTCMinutes())*60+a.getUTCSeconds())*1e3-a.getUTCMilliseconds();};
+const msLeft=i=>msToMidnight()+(closeDay(i)-today)*864e5;
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const niceDate=dd=>`${WD[dd.getDay()]} ${dd.getDate()} Dec`;
+const closeDate=i=>dateOf(closeDay(i)-1);
 const rd=realDay();
-const inCampaign=rd>=1&&rd<=12;
-let today = inCampaign ? rd : (store.get("preview")||3);
+const inCampaign=rd>=1;
+let today = inCampaign ? Math.min(rd,LAST_DAY+1) : Math.min(store.get("preview")||3,LAST_DAY+1);
 let selected = today;
-function stateOf(i){const d=i+1;if(d<today)return "ended";if(d===today)return "today";return "locked";}
+function stateOf(i){const d=i+1;if(d>today)return "locked";if(today<=closeDay(i))return "today";return "ended";}
 function isOpen(i){const s=stateOf(i);return s==="ended"||(s==="today"&&!!store.get("open_"+(i+1)));}
 
 /* ---------- build wall ---------- */
@@ -828,10 +851,10 @@ function render(){
     cell.querySelector(".openme").style.display=s==="today"?"block":"none";
     cell.querySelector(".lock").style.display=s==="locked"?"grid":"none";
     const w=cell.querySelector(".niche .won");if(w)w.remove();
-    if(s==="ended"){const b=document.createElement("div");b.className="won";b.textContent="ENDED";cell.querySelector(".niche").appendChild(b);}
+    if(s==="ended"){const b=document.createElement("div");b.className="won";b.textContent="CLOSED";cell.querySelector(".niche").appendChild(b);}
   });
   const d=dateOf(today-1);
-  document.getElementById("liveBadge").textContent=`DAY ${today} IS LIVE · ${MONTHS[d.getMonth()]} ${d.getDate()}`;
+  document.getElementById("liveBadge").textContent=today<=12?`DAY ${today} IS LIVE · ${MONTHS[d.getMonth()]} ${d.getDate()}`:today<=LAST_DAY?"ENTRIES CLOSE · DEC 19":"DRAW · MON 21 DEC";
   document.getElementById("pv-day").textContent=`Day ${today} · ${MONTHS[d.getMonth()].charAt(0)+MONTHS[d.getMonth()].slice(1).toLowerCase()} ${d.getDate()}`;
 }
 
@@ -874,6 +897,7 @@ function route(){
   document.getElementById("view-prize").hidden=!ok;
   if(ok){selected=i;renderPrize(i);window.scrollTo(0,0);}
   else{render();}
+  {const d=dateOf(today-1);document.getElementById("pv-day").textContent=`Day ${today} · Dec ${d.getDate()}`;}
   requestAnimationFrame(buildGarland);
 }
 addEventListener("hashchange",route);
@@ -881,15 +905,17 @@ document.getElementById("backBtn").onclick=goCal;
 function select(i){goPrize(i);}
 
 /* ---------- prize landing page ---------- */
+let curPrize=0;
 function renderPrize(i){
   const p=PRIZES[i],s=stateOf(i),d=dateOf(i);
   const ended=s==="ended";
-  document.getElementById("pChip").innerHTML=`<b>DAY ${pad(i+1)}</b>${ended?"ENDED":"TODAY'S GIFT"} · ${MONTHS[d.getMonth()]} ${d.getDate()}`;
-  document.getElementById("pTitle").innerHTML=ended?`${p.name}<br><em>has been won</em>`:`Win <em>${p.name}</em>`;
-  document.getElementById("pDesc").textContent=p.desc;
+  curPrize=i;const cd=closeDate(i);
+  document.getElementById("pChip").innerHTML=`<b>DAY ${pad(i+1)}</b>${ended?"ENTRIES CLOSED":"OPEN UNTIL "+MONTHS[cd.getMonth()]+" "+cd.getDate()}`;
+  document.getElementById("pTitle").innerHTML=ended?`${p.name}<br><em>entries closed</em>`:`Win <em>${p.name}</em>`;
+  document.getElementById("pDesc").innerHTML=p.desc+(p.card?`<small class="pnote">Products shown are examples of what you could buy. Gift card subject to the issuer’s terms.</small>`:`<small class="pnote">Colours, configuration and packaging may vary from those shown.</small>`);
   document.getElementById("pPills").innerHTML=ended
-    ?`<span class="hot">Worth ${p.value}</span><span>🏆 Winner: ${p.winner}</span>`
-    :`<span class="hot">Worth ${p.value}</span><span>⏱ Closes in <span class="cdText">--</span></span><span>🎟 Free entry</span>`;
+    ?`<span class="hot">Worth ${p.value}</span><span>🏆 ${today>=DRAW_DAY?"Winner drawn 21 Dec":"Drawn Mon 21 Dec, 10am ACDT"}</span>`
+    :`<span class="hot">Worth ${p.value}</span><span>⏱ Closes in <span class="cdText">--</span></span><span>🎟 Up to 4 entries</span>`;
   document.getElementById("pVis").innerHTML=nicheHTML(p,i,true)+`<div class="val">${p.grand?"GRAND PRIZE":"DAY "+pad(i+1)}</div>`;
   document.querySelector(".pTimerBadge").parentElement.style.display=ended?"none":"flex";
   renderCard(i);
@@ -904,41 +930,42 @@ function renderCard(i){
   const p=PRIZES[i],s=stateOf(i),card=document.getElementById("pCard");
   const me=store.get("user");const entered=store.get("entered_"+(i+1));
   if(s==="ended"){
-    const ini=p.winner.split(" ").map(x=>x[0]).join("");
-    card.innerHTML=`<h3>This one’s been won 🎉</h3><p class="lead">The Day ${i+1} draw is closed. Congratulations to our winner!</p>
-      <div class="winner-box"><div class="avatar">${ini}</div><div><b>${p.winner}</b><div style="opacity:.7;font-size:15px">Won the ${p.name}</div></div></div>
-      <button class="btn gold" onclick="goToday()">See today’s gift →</button>`;
+    const cd=closeDate(i),drawn=today>=DRAW_DAY,anyOpen=PRIZES.some((_,k)=>stateOf(k)==="today");
+    card.innerHTML=`<h3>Entries have closed</h3><p class="lead">The Day ${i+1} giveaway closed at 11:59pm ACDT on ${niceDate(cd)}.</p>
+      <div class="infobox"><b>${drawn?"Winners have been drawn":"All 12 winners drawn Mon 21 Dec, 10am ACDT"}</b><span>Winners are contacted by phone or email and published on Tue 22 Dec.</span></div>
+      ${anyOpen?`<button class="btn gold" onclick="goToday()">See open giveaways →</button>`:`<a class="btn gold" href="${LINKS.winners}" target="_blank" rel="noopener">See the winners →</a>`}`;
     return;
   }
   if(entered){
-    card.innerHTML=`<div class="ok"><div class="tick">✓</div><h3>You’re in${me?", "+me.first:""}!</h3><p class="lead">Your entry for the ${p.name} is confirmed. Winner drawn tomorrow morning.</p>
-      <div class="ticket">YOUR ENTRY NUMBER<b>#${(12481+i*7).toLocaleString()}</b></div>
-      <button class="btn gold" id="shareBtn">Share for a bonus entry</button>
-      <p class="alt"><a href="#" onclick="goCal();return false">Back to the calendar</a> · come back tomorrow for Door ${i+2>12?12:i+2}</p></div>`;
-    document.getElementById("shareBtn").onclick=()=>{try{navigator.clipboard.writeText("Join me in the 12 Days of Mega Christmas giveaway! 🎁").then(()=>toast("🔗 Invite link copied — bonus entry added!"),()=>toast("🔗 Bonus entry added!"))}catch(e){toast("🔗 Bonus entry added!")}};
+    const cd=closeDate(i);
+    card.innerHTML=`<div class="ok"><div class="tick">✓</div><h3>You’re in${me?", "+me.first:""}!</h3><p class="lead">1 entry recorded for the ${p.name}. Check your inbox and verify your email. Only verified subscribers can win.</p>
+      <div class="boost"><b>Boost to 4 entries</b>
+        <ol><li>Follow Mega Rewards on <b>Facebook</b>, <b>Instagram</b> and <b>TikTok</b></li><li>Find the hidden code in each bio</li><li>Enter each code in your dashboard before 11:59pm ACDT, ${niceDate(cd)}</li></ol></div>
+      <a class="btn gold" href="${LINKS.dashboard}" target="_blank" rel="noopener">Enter my bonus codes →</a>
+      <p class="alt">Draw: Mon 21 Dec, 10am ACDT · <a href="#" onclick="goCal();return false">Back to the calendar</a></p></div>`;
     return;
   }
   if(me){
-    card.innerHTML=`<h3>Welcome back, ${me.first} 👋</h3><p class="lead">You’re signed in as ${me.email}. One tap to enter today’s draw.</p>
+    card.innerHTML=`<h3>Welcome back, ${me.first} 👋</h3><p class="lead">You’re logged in as ${me.email}. One tap to enter this giveaway.</p>
       <button class="btn gold" id="quickEnter">Enter to win the ${p.name}</button><p class="alt"><a href="#" id="notMe">Not you?</a></p>`;
     document.getElementById("quickEnter").onclick=()=>{store.set("entered_"+(i+1),true);burst(card);renderPrize(i);};
     document.getElementById("notMe").onclick=e=>{e.preventDefault();try{localStorage.removeItem("mmx_user")}catch(_){}renderCard(i);};
     return;
   }
   const OFFERS=["Tech & Services","Finance & Rewards","Travel","Entertainment & Experience","Everyday Essentials","Shopping & Lifestyle"];
-  const STATES=["NSW","VIC","QLD","WA","SA","TAS","ACT","NT"];
-  card.innerHTML=`<h3>Enter the giveaway</h3><p class="lead">Win the ${p.name} — it’s free to enter.</p>
+  const STATES=["NSW","VIC","QLD","WA","SA","TAS","NT"]; // ACT residents not eligible
+  card.innerHTML=`<h3>Enter the giveaway</h3><p class="lead">Win the ${p.name}. Free to enter, closes 11:59pm ACDT ${niceDate(closeDate(i))}.</p>
     <form id="regForm" novalidate>
       <div class="row2"><div class="field"><label>First name</label><input name="first" placeholder="Sarah" autocomplete="given-name"></div><div class="field"><label>Last name</label><input name="last" placeholder="Mitchell" autocomplete="family-name"></div></div>
       <div class="row2"><div class="field"><label>Phone</label><input name="phone" type="tel" placeholder="04xx xxx xxx" autocomplete="tel"></div><div class="field"><label>Email</label><input name="email" type="email" placeholder="you@email.com" autocomplete="email"></div></div>
       <div class="row2"><div class="field"><label>Suburb</label><input name="suburb" placeholder="Bondi" autocomplete="address-level2"></div><div class="field"><label>State</label><select name="state" autocomplete="address-level1"><option value="">Select</option>${STATES.map(x=>`<option>${x}</option>`).join("")}</select></div></div>
       <fieldset class="offers"><legend>Partner offerings you’re interested in <span>(select all that apply) *</span></legend>
         <div class="chips">${OFFERS.map(o=>`<label class="opt"><input type="checkbox" name="offer" value="${o}"><span>${o}</span></label>`).join("")}</div></fieldset>
-      <label class="check"><input type="checkbox" name="tc"><span>*I confirm that I am over 18 years old and reside in Australia. By completing this registration form, I agree to become a free Mega Rewards subscriber and receive communication in accordance with their <a href="#" onclick="return false">Privacy Policy</a>.</span></label>
+      <label class="check"><input type="checkbox" name="tc"><span>*I confirm that I am 18 or over and live in Australia (excluding the ACT). By completing this registration form, I agree to become a free Mega Rewards subscriber and receive communication in accordance with their <a href="${LINKS.privacy}" target="_blank" rel="noopener">Privacy Policy</a>, and I accept the <a href="${LINKS.terms}" target="_blank">Terms &amp; Conditions</a>.</span></label>
       <div class="err" id="err"></div>
       <button class="btn gold" type="submit">Free to subscribe</button>
     </form>
-    <p class="alt fine">One entry per person. Your details are used to run this promotion.</p>`;
+    <p class="alt fine">Already a Mega Rewards member? <a href="${LINKS.login}" target="_blank" rel="noopener">Log in to enter</a>. Up to 4 entries per person for each giveaway.</p>`;
   document.getElementById("regForm").onsubmit=e=>{
     e.preventDefault();const f=e.target,v=n=>f[n].value.trim(),err=document.getElementById("err");
     if(!v("first")||!v("last"))return err.textContent="Please enter your first and last name.";
@@ -946,21 +973,26 @@ function renderCard(i){
     if(!/^\S+@\S+\.\S+$/.test(v("email")))return err.textContent="Please enter a valid email.";
     if(!v("suburb")||!v("state"))return err.textContent="Please enter your suburb and state.";
     if(!f.querySelector('input[name="offer"]:checked'))return err.textContent="Please pick at least one partner offering.";
-    if(!f.tc.checked)return err.textContent="Please confirm you’re 18+ and live in Australia.";
+    if(!f.tc.checked)return err.textContent="Please confirm you’re 18+ and live in Australia (excluding the ACT).";
     store.set("user",{first:v("first"),email:v("email")});store.set("entered_"+(i+1),true);
     burst(card);renderPrize(i);
   };
 }
-function goToday(){const i=today-1;if(isOpen(i))goPrize(i);else{goCal();setTimeout(()=>{const c=wall.children[i];c.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>onDoor(i,c),600);},50);}}
+function goToday(){if(today>LAST_DAY){goCal();return;}const i=Math.min(today,12)-1;if(isOpen(i))goPrize(i);else{goCal();setTimeout(()=>{const c=wall.children[i];c.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>onDoor(i,c),600);},50);}}
 
 /* ---------- timer (to next midnight) ---------- */
+function fmt(ms){const t=Math.max(0,Math.floor(ms/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),x=t%60;return {d,h,m,x,txt:d?`${d}d ${pad(h)}h ${pad(m)}m`:`${pad(h)}h ${pad(m)}m ${pad(x)}s`,badge:d?`${d}D ${pad(h)}:${pad(m)}`:`${pad(h)}:${pad(m)}:${pad(x)}`};}
 function tick(){
-  const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((m-n)/1000));
-  const h=pad(Math.floor(s/3600)),mi=pad(Math.floor(s%3600/60)),se=pad(s%60);
-  th.textContent=h;tm.textContent=mi;ts.textContent=se;
-  document.getElementById("nextLabel").textContent=today>=12?"GRAND PRIZE CLOSES IN":"DOOR "+(today+1)+" OPENS IN";
-  document.querySelectorAll(".cdText").forEach(e=>e.textContent=`${h}h ${mi}m ${se}s`);
-  document.querySelectorAll(".pTimerBadge").forEach(e=>e.textContent=`CLOSES IN ${h}:${mi}:${se}`);
+  const nl=document.getElementById("nextLabel"),tw=document.querySelector(".next .timer");
+  let ms;
+  if(today<12){ms=msToMidnight();nl.textContent="DOOR "+(today+1)+" OPENS IN";}
+  else if(today<=LAST_DAY){ms=msToMidnight()+(LAST_DAY-today)*864e5;nl.textContent="ENTRIES CLOSE IN";}
+  else{ms=null;nl.textContent="ALL 12 WINNERS DRAWN MON 21 DEC";}
+  tw.style.display=ms==null?"none":"";
+  if(ms!=null){const t=Math.floor(ms/1000);th.textContent=pad(Math.floor(t/3600));tm.textContent=pad(Math.floor(t%3600/60));ts.textContent=pad(t%60);}
+  const f=fmt(msLeft(curPrize));
+  document.querySelectorAll(".cdText").forEach(e=>e.textContent=f.txt);
+  document.querySelectorAll(".pTimerBadge").forEach(e=>e.textContent=`CLOSES IN ${f.badge}`);
 }
 setInterval(tick,1000);
 
@@ -980,7 +1012,7 @@ function burst(el,n=70){
 }
 
 /* ---------- preview controls ---------- */
-function setDay(d){today=Math.min(12,Math.max(1,d));store.set("preview",today);selected=today-1;hideReveal();goCal();tick();}
+function setDay(d){today=Math.min(LAST_DAY+1,Math.max(1,d));store.set("preview",today);selected=Math.min(today,12)-1;hideReveal();goCal();tick();}
 document.getElementById("pv-prev").onclick=()=>setDay(today-1);
 document.getElementById("pv-next").onclick=()=>setDay(today+1);
 document.getElementById("pv-reset").onclick=()=>{for(let k=1;k<=12;k++){try{localStorage.removeItem("mmx_open_"+k);localStorage.removeItem("mmx_entered_"+k)}catch(e){}}try{localStorage.removeItem("mmx_user")}catch(e){}hideReveal();goCal();toast("↺ Doors & sign-up reset");};
@@ -1111,7 +1143,7 @@ function giftBox(x,y,w,h,c,rib,pat,bow=true,seed=1){
 })();
 
 if(inCampaign)document.querySelector(".preview").style.display="none";
-selected=today-1;route();tick();
+selected=Math.min(today,12)-1;route();tick();
 </script>
 </body>
 </html>
