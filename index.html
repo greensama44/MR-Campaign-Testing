@@ -647,6 +647,19 @@ footer a,.calfoot a{color:inherit;text-decoration:underline}
 footer,.calfoot{padding-bottom:88px!important}
 @media (max-width:760px){body.haspv footer,body.haspv .calfoot{padding-bottom:150px!important}}
 @media (prefers-reduced-motion:reduce){.musicbtn.on::after,.musicbtn .eq i{animation:none}}
+
+/* ===== v21: login-aware entry ===== */
+.sk{display:grid;gap:12px}.sk i{display:block;height:16px;border-radius:8px;background:linear-gradient(90deg,#efe5d6 25%,#f8f1e6 50%,#efe5d6 75%);background-size:200% 100%;animation:skel 1.2s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.who{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid rgba(42,26,18,.08);border-radius:16px;padding:12px 14px;margin-bottom:18px}
+.who .av{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.who b{display:block;font-size:15.5px}.who small{display:block;font-size:13px;opacity:.65;word-break:break-all}
+.loginbar{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid rgba(179,18,31,.25);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:14px;line-height:1.4;transition:border-color .2s,background .2s}
+.loginbar b{color:var(--red)}.loginbar:hover{border-color:var(--red);background:#fff7f5}
+.meter{display:flex;gap:6px;justify-content:center;margin:6px 0 8px}.meter i{width:44px;height:8px;border-radius:4px;background:rgba(42,26,18,.12)}.meter i.on{background:var(--green)}
+.infobox.warn{background:#fff6e0;border-color:rgba(200,146,47,.45)}
+.card .btn[disabled]{opacity:.7;cursor:progress}
+@media (max-width:520px){.preview .lab{display:none}.preview{gap:4px}}
 </style>
 </head>
 <body>
@@ -746,9 +759,11 @@ footer,.calfoot{padding-bottom:88px!important}
   <button id="pv-prev" aria-label="Previous day">‹</button>
   <b id="pv-day">Day 3 · Dec 15</b>
   <button id="pv-next" aria-label="Next day">›</button>
+  <button class="txt" id="pv-auth">Guest</button>
   <button class="txt" id="pv-reset">Reset doors</button>
 </div>
 
+<script src="mega-auth.js"></script>
 <script>
 /* ============ EDIT YOUR GIVEAWAYS HERE ============ */
 const CAMPAIGN_START = new Date(2026, 11, 4); // Fri 4 Dec 2026 = Day 1 (all times ACDT)
@@ -951,35 +966,55 @@ function renderPrize(i){
   if(!document.querySelector(".btn-row"))document.getElementById("upNext").insertAdjacentHTML("afterend",`<div class="btn-row"><button class="btn red" onclick="goCal()">← Back to the calendar</button></div>`);
   tick();
 }
-function renderCard(i){
-  const p=PRIZES[i],s=stateOf(i),card=document.getElementById("pCard");
-  const me=store.get("user");const entered=store.get("entered_"+(i+1));
+let cardSeq=0;
+async function renderCard(i){
+  const p=PRIZES[i],s=stateOf(i),card=document.getElementById("pCard"),seq=++cardSeq,day=i+1,cd=closeDate(i);
   if(s==="ended"){
-    const cd=closeDate(i),drawn=today>=DRAW_DAY,anyOpen=PRIZES.some((_,k)=>stateOf(k)==="today");
-    card.innerHTML=`<h3>Entries have closed</h3><p class="lead">The Day ${i+1} giveaway closed at 11:59pm ACDT on ${niceDate(cd)}.</p>
+    const drawn=today>=DRAW_DAY,anyOpen=PRIZES.some((_,k)=>stateOf(k)==="today");
+    card.innerHTML=`<h3>Entries have closed</h3><p class="lead">The Day ${day} giveaway closed at 11:59pm ACDT on ${niceDate(cd)}.</p>
       <div class="infobox"><b>${drawn?"Winners have been drawn":"All 12 winners drawn Mon 21 Dec, 10am ACDT"}</b><span>Winners are contacted by phone or email and published on Tue 22 Dec.</span></div>
       ${anyOpen?`<button class="btn gold" onclick="goToday()">See open giveaways →</button>`:`<a class="btn gold" href="${LINKS.winners}" target="_blank" rel="noopener">See the winners →</a>`}`;
     return;
   }
-  if(entered){
-    const cd=closeDate(i);
-    card.innerHTML=`<div class="ok"><div class="tick">✓</div><h3>You’re in${me?", "+me.first:""}!</h3><p class="lead">1 entry recorded for the ${p.name}. Check your inbox and verify your email. Only verified subscribers can win.</p>
-      <div class="boost"><b>Boost to 4 entries</b>
+  // 1) checking session
+  card.innerHTML=`<div class="sk"><i style="width:60%;height:30px"></i><i style="width:90%"></i><i style="width:75%"></i><i style="height:58px;border-radius:999px;margin-top:22px"></i></div>`;
+  let me=null,entry={entered:false,entries:0,max:4};
+  try{me=await MegaAuth.getUser();if(me)entry=await MegaAuth.getEntry(day);}catch(e){me=null;}
+  if(seq!==cardSeq)return; // user navigated away meanwhile
+  const verifyNote=me&&!me.verified?`<div class="infobox warn"><b>Verify your email to be eligible</b><span>We sent a link to ${me.email}. Only verified subscribers can win.</span></div>`:"";
+  // 2) logged in + already entered
+  if(me&&entry.entered){
+    const left=Math.max(0,entry.max-entry.entries);
+    card.innerHTML=`<div class="ok"><div class="tick">✓</div><h3>You’re in, ${me.first}!</h3>
+      <p class="lead">You have <b>${entry.entries} of ${entry.max}</b> entries for the ${p.name}.</p>
+      <div class="meter" aria-label="${entry.entries} of ${entry.max} entries">${Array.from({length:entry.max},(_,k)=>`<i class="${k<entry.entries?"on":""}"></i>`).join("")}</div>
+      ${verifyNote}
+      ${left?`<div class="boost"><b>Boost to ${entry.max} entries</b>
         <ol><li>Follow Mega Rewards on <b>Facebook</b>, <b>Instagram</b> and <b>TikTok</b></li><li>Find the hidden code in each bio</li><li>Enter each code in your dashboard before 11:59pm ACDT, ${niceDate(cd)}</li></ol></div>
-      <a class="btn gold" href="${LINKS.dashboard}" target="_blank" rel="noopener">Enter my bonus codes →</a>
+      <a class="btn gold" href="${LINKS.dashboard}" target="_blank" rel="noopener">Enter my bonus codes →</a>`:`<div class="infobox"><b>Maxed out!</b><span>You have every entry available for this giveaway.</span></div>`}
       <p class="alt">Draw: Mon 21 Dec, 10am ACDT · <a href="#" onclick="goCal();return false">Back to the calendar</a></p></div>`;
     return;
   }
+  // 3) logged in, not entered yet → no sign-up, one tap
   if(me){
-    card.innerHTML=`<h3>Welcome back, ${me.first} 👋</h3><p class="lead">You’re logged in as ${me.email}. One tap to enter this giveaway.</p>
-      <button class="btn gold" id="quickEnter">Enter to win the ${p.name}</button><p class="alt"><a href="#" id="notMe">Not you?</a></p>`;
-    document.getElementById("quickEnter").onclick=()=>{store.set("entered_"+(i+1),true);burst(card);renderPrize(i);};
-    document.getElementById("notMe").onclick=e=>{e.preventDefault();try{localStorage.removeItem("mmx_user")}catch(_){}renderCard(i);};
+    card.innerHTML=`<div class="who"><span class="av">${(me.first||"?")[0].toUpperCase()}</span><div><b>Welcome back, ${me.first}</b><small>Logged in as ${me.email}</small></div></div>
+      <h3>Enter in one tap</h3><p class="lead">No forms needed. Win the ${p.name}, closes 11:59pm ACDT ${niceDate(cd)}.</p>
+      ${verifyNote}
+      <div class="err" id="err"></div>
+      <button class="btn gold" id="quickEnter">Enter the giveaway</button>
+      <p class="alt fine">Not ${me.first}? <a href="#" id="notMe">Log out</a> · Up to 4 entries per giveaway.</p>`;
+    const btn=document.getElementById("quickEnter");
+    btn.onclick=async()=>{btn.disabled=true;btn.textContent="Entering…";
+      try{await MegaAuth.enter(day);burst(card);renderCard(i);}
+      catch(e){btn.disabled=false;btn.textContent="Enter the giveaway";document.getElementById("err").textContent="Something went wrong. Please try again.";}};
+    document.getElementById("notMe").onclick=async e=>{e.preventDefault();await MegaAuth.logout();renderCard(i);};
     return;
   }
+  // 4) logged out → registration form
   const OFFERS=["Tech & Services","Finance & Rewards","Travel","Entertainment & Experience","Everyday Essentials","Shopping & Lifestyle"];
   const STATES=["NSW","VIC","QLD","WA","SA","TAS","NT"]; // ACT residents not eligible
-  card.innerHTML=`<h3>Enter the giveaway</h3><p class="lead">Win the ${p.name}. Free to enter, closes 11:59pm ACDT ${niceDate(closeDate(i))}.</p>
+  card.innerHTML=`<a class="loginbar" href="${MegaAuth.loginUrl()}">Already a Mega Rewards member? <b>Log in to enter in one tap →</b></a>
+    <h3>Enter the giveaway</h3><p class="lead">Win the ${p.name}. Free to enter, closes 11:59pm ACDT ${niceDate(cd)}.</p>
     <form id="regForm" novalidate>
       <div class="row2"><div class="field"><label>First name</label><input name="first" placeholder="Sarah" autocomplete="given-name"></div><div class="field"><label>Last name</label><input name="last" placeholder="Mitchell" autocomplete="family-name"></div></div>
       <div class="row2"><div class="field"><label>Phone</label><input name="phone" type="tel" placeholder="04xx xxx xxx" autocomplete="tel"></div><div class="field"><label>Email</label><input name="email" type="email" placeholder="you@email.com" autocomplete="email"></div></div>
@@ -990,8 +1025,8 @@ function renderCard(i){
       <div class="err" id="err"></div>
       <button class="btn gold" type="submit">Free to subscribe</button>
     </form>
-    <p class="alt fine">Already a Mega Rewards member? <a href="${LINKS.login}" target="_blank" rel="noopener">Log in to enter</a>. Up to 4 entries per person for each giveaway.</p>`;
-  document.getElementById("regForm").onsubmit=e=>{
+    <p class="alt fine">Up to 4 entries per person for each giveaway.</p>`;
+  document.getElementById("regForm").onsubmit=async e=>{
     e.preventDefault();const f=e.target,v=n=>f[n].value.trim(),err=document.getElementById("err");
     if(!v("first")||!v("last"))return err.textContent="Please enter your first and last name.";
     if(v("phone").replace(/\D/g,"").length<8)return err.textContent="Please enter a valid phone number.";
@@ -999,8 +1034,12 @@ function renderCard(i){
     if(!v("suburb")||!v("state"))return err.textContent="Please enter your suburb and state.";
     if(!f.querySelector('input[name="offer"]:checked'))return err.textContent="Please pick at least one partner offering.";
     if(!f.tc.checked)return err.textContent="Please confirm you’re 18+ and live in Australia (excluding the ACT).";
-    store.set("user",{first:v("first"),email:v("email")});store.set("entered_"+(i+1),true);
-    burst(card);renderPrize(i);
+    const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent="Creating your account…";err.textContent="";
+    try{
+      await MegaAuth.register({first:v("first"),last:v("last"),phone:v("phone"),email:v("email"),suburb:v("suburb"),state:v("state"),
+        offers:[...f.querySelectorAll('input[name="offer"]:checked')].map(x=>x.value),acceptedTerms:true,source:"12-days-2026"});
+      await MegaAuth.enter(day);burst(card);renderCard(i);
+    }catch(x){btn.disabled=false;btn.textContent="Free to subscribe";err.textContent="We couldn’t create your account. If you’re already a member, log in above.";}
   };
 }
 function goToday(){if(today>LAST_DAY){goCal();return;}const i=Math.min(today,12)-1;if(isOpen(i))goPrize(i);else{goCal();setTimeout(()=>{const c=wall.children[i];c.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>onDoor(i,c),600);},50);}}
@@ -1040,8 +1079,11 @@ function burst(el,n=70){
 function setDay(d){today=Math.min(LAST_DAY+1,Math.max(1,d));store.set("preview",today);selected=Math.min(today,12)-1;hideReveal();goCal();tick();}
 document.getElementById("pv-prev").onclick=()=>setDay(today-1);
 document.getElementById("pv-next").onclick=()=>setDay(today+1);
-document.getElementById("pv-reset").onclick=()=>{for(let k=1;k<=12;k++){try{localStorage.removeItem("mmx_open_"+k);localStorage.removeItem("mmx_entered_"+k)}catch(e){}}try{localStorage.removeItem("mmx_user")}catch(e){}hideReveal();goCal();toast("↺ Doors & sign-up reset");};
+document.getElementById("pv-reset").onclick=()=>{for(let k=1;k<=12;k++){try{localStorage.removeItem("mmx_open_"+k);localStorage.removeItem("mmx_entered_"+k);localStorage.removeItem("mmx_entries_"+k)}catch(e){}}try{localStorage.removeItem("mmx_user")}catch(e){}hideReveal();goCal();toast("↺ Doors & sign-up reset");};
 
+{const pa=document.getElementById("pv-auth");const lab=()=>MegaAuth.getUser().then(u=>{pa.textContent=u?"Logged in: "+u.first:"Guest";pa.title=u?"Switch to guest":"Simulate a logged-in member";});
+  pa.onclick=async()=>{const u=await MegaAuth.getUser();if(u)MegaAuth.demoLogout();else MegaAuth.demoLogin();lab();if(!document.getElementById("view-prize").hidden)renderCard(curPrize);toast(u?"👋 Now browsing as a guest":"🔑 Logged in as Sarah (demo)");};
+  lab();if(MegaAuth.isLive)pa.style.display="none";}
 /* ---------- snow ---------- */
 function snowOn(c){const x=c.getContext("2d");let W,H,f=[],bk=[];
  function flakeSprite(R){const cv=document.createElement('canvas');cv.width=cv.height=R*2+4;const g=cv.getContext('2d');g.translate(R+2,R+2);g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=Math.max(1,R/7);g.lineCap='round';
